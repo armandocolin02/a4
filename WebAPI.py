@@ -31,7 +31,7 @@ class WebAPI(ABC):
 
         return parsed_data
     except urllib.error.HTTPError as e:
-        if e.code = 404:
+        if e.code == 404:
             raise Exception("API not available")
         elif e.code == 503:
             raise Exception("API not available")
