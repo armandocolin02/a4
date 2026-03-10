@@ -10,7 +10,9 @@
 # 56964382
 
 from abc import ABC, abstractmethod
-
+import urllib.request
+import urllib.error
+import json
 class WebAPI(ABC):
   def __init__(self):
       self.apikey = ""
@@ -20,7 +22,7 @@ class WebAPI(ABC):
   def _download_url(self, url: str) -> dict:
     #TODO: Implement web api request code in a way that supports
     # all types of web APIs
-    headers = {"User-Agent': 'Mozilla/5.0"}
+    headers = {"User-Agent": "Mozilla/5.0"}
     request_object = urllib.request.Request(url, headers=headers)
 
     try:
@@ -41,7 +43,6 @@ class WebAPI(ABC):
         raise Exception("Loss of local connection")
     except json.JSONDecodeError:
         raise Exception("data not accesible ")
-    except a
     except Exception as e:
         raise Exception("something is wrong")
 

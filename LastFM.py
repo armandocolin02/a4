@@ -14,7 +14,7 @@ from WebAPI import WebAPI
 
 class LastFM(WebAPI):
 
-    def __init__(self, username = "rj"):
+    def __init__(self, username ="rj"):
         super().__init__()
         self.username = username
         self.track_name = None
@@ -23,8 +23,9 @@ class LastFM(WebAPI):
 
     def load_data(self) -> None:
         url = f"http://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user={self.username}&api_key={self.apikey}&format=json&limit=1"
+        print(f"DEBUG: URL is {url}")
         music_data_dict = self._download_url(url)
-        recent_tracks = music_data_dict.get('recenttracts', {})
+        recent_tracks = music_data_dict.get('recenttracks', {})
         track_list = recent_tracks.get('track',[])
 
         if len(track_list) > 0:

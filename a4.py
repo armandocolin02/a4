@@ -26,7 +26,7 @@ def test_api(message: str, apikey: str, webapi_instance: WebAPI) -> None:
 
 def main() -> None:
     OPENWEATHER_API_KEY = "6cf3e6f281e97599038af69ab5164d8e"
-    LASTFM_API_KEY = "6cf3e6f281e97599038af69ab5164d8e"
+    LASTFM_API_KEY = "8d1bdea4676f5f0256757bea218ecba9"
     open_weather_obj = OpenWeather()
     lastfm_obj = LastFM()
 
