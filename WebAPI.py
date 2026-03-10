@@ -12,11 +12,15 @@
 from abc import ABC, abstractmethod
 
 class WebAPI(ABC):
+  def __init__(self):
+      self.apikey = ""
 
+
+    
   def _download_url(self, url: str) -> dict:
     #TODO: Implement web api request code in a way that supports
     # all types of web APIs
-    pass
+    
 
   def set_apikey(self, apikey:str) -> None:
     pass
