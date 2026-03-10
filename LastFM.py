@@ -39,4 +39,8 @@ class LastFM(WebAPI):
             album_info = most_recent_track.get('album', {})
             self.album = album_info.get('#text')
     def transclude(self, message: str) -> str:
+        if '@lastfm' in message and self.track is not None:
+            updated_message = message.replace('@lastfm', str(self.track_name))
+            return updated_message
+        return message
 
