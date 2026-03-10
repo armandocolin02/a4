@@ -22,4 +22,21 @@ class LastFM(WebAPI):
         self.album = None
 
     def load_data(self) -> None:
+        url = f"http://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user={self.username}&api_key={self.apikey}&format=json&limit=1"
+        music_data_dict = self._download_url(url)
+        recent_tracks = music_data_dict.get('recenttracts', {})
+        track_list = recent_tracks.get('track',[])
+
+        if len(track_list) > 0:
+            if isinstance(track_list, list):
+                most_recent_track = track_list[0]
+            else:
+                most_recent_track = track_list
+
+            self.track_name = most_recent_track.get('name')
+            artist_info = most_recent_track.get('artist', {})
+            self.artist = artist_info.get('#text')
+            album_info = most_recent_track.get('album', {})
+            self.album = album_info.get('#text')
+    def transclude(self, message: str) -> str:
 
