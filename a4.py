@@ -23,3 +23,21 @@ def test_api(message: str, apikey: str, webapi_instance: WebAPI) -> None:
     except Exception as e:
         print(f" error {e}")
 
+
+def main() -> None:
+    OPENWEATHER_API_KEY = "6cf3e6f281e97599038af69ab5164d8e"
+    LASTFM_API_KEY = "6cf3e6f281e97599038af69ab5164d8e"
+    open_weather_obj = OpenWeather()
+    lastfm_obj = LastFM()
+
+    print("--- Testing OpenWeather API ---")
+
+    weather_test_message = "testing the weather: it is currrently @weather outside."
+    test_api(weather_test_message, OPENWEATHER_API_KEY, open_weather_obj)
+    print("\n--- Testing Last.Fm API ---")
+    lastfm_test_message = "testing lastfm: the user recenly listened to @lastfm."
+    test_api(lastfm_test_message, LASTFM_API_KEY, lastfm_obj)
+
+if __name__ == '__main__':
+    main()
+
